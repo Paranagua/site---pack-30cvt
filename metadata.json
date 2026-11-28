@@ -1,0 +1,6 @@
+{
+  "name": "Estúdio Festa — Pack 30 Convites Infantis Canva Free",
+  "description": "Pack completo com 30 convites infantis editáveis no Canva gratuito, divididos entre temas neutros, meninas e meninos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
