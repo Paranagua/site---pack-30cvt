@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -22,6 +22,7 @@ import {
   WhatsAppFeedback,
   WhatsAppFeedbackCard,
 } from './components/WhatsAppFeedbackCard';
+import { PolicyKey, PolicyModal } from './components/PolicyModal';
 
 const CHECKOUT_URL = 'https://pay.cakto.com.br/a6tvouy_1379256';
 
@@ -153,8 +154,27 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>('todos');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTheme, setSelectedTheme] = useState<InvitationTheme | null>(null);
+  const [activePolicy, setActivePolicy] = useState<PolicyKey | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [bonusPreviewIds, setBonusPreviewIds] = useState<Record<number, boolean>>({});
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase();
+      const hasModifier = e.ctrlKey || e.metaKey;
+      const isDevToolsShortcut =
+        e.key === 'F12' ||
+        (hasModifier && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+        (hasModifier && ['u', 's'].includes(key));
+
+      if (isDevToolsShortcut) {
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const heroThemes = useMemo(
     () =>
@@ -307,8 +327,8 @@ export default function App() {
                   </a>
                 </div>
 
-                <p className="mt-5 text-xs sm:text-sm text-slate-500">
-                  Acesso imediato por e-mail · Não exige assinatura do Canva · Garantia de 7 dias
+                <p className="mt-5 text-xs sm:text-sm text-slate-600">
+                  Por apenas <strong className="font-semibold text-slate-950">R$ 19,99</strong> (ou 3x de R$ 7,36) · Acesso imediato · Garantia de 7 dias
                 </p>
               </div>
 
@@ -848,43 +868,83 @@ export default function App() {
 
       {/* Quiet Footer */}
       <footer className="bg-white border-t border-slate-200 py-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs sm:text-sm text-slate-500">
-          <div className="flex items-center gap-3.5">
-            <img
-              src="/assets/aistudio/MP_Designer_-_logo_f3c65960.webp"
-              alt="Logo MP Designer"
-              referrerPolicy="no-referrer"
-              className="w-11 h-11 rounded-lg object-cover border border-slate-200 shrink-0"
-            />
-            <div>
-              <p className="font-display font-bold text-slate-950 text-base">MP Designer</p>
-              <p className="mt-0.5">
-                Pack 30 Convites Infantis Editáveis no Canva Free · Todos os direitos reservados.
-              </p>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs sm:text-sm text-slate-500">
+            <div className="flex items-center gap-3.5">
+              <img
+                src="/assets/aistudio/MP_Designer_-_logo_f3c65960.webp"
+                alt="Logo MP Designer"
+                referrerPolicy="no-referrer"
+                draggable={false}
+                onContextMenu={(e) => e.preventDefault()}
+                className="w-11 h-11 rounded-lg object-cover border border-slate-200 shrink-0 protected-media"
+              />
+              <div>
+                <p className="font-display font-bold text-slate-950 text-base">MP Designer</p>
+                <p className="mt-0.5">
+                  Pack 30 Convites Infantis Editáveis no Canva Free · Todos os direitos reservados.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-6">
+              <a href="#temas" className="hover:text-slate-950 transition-colors">
+                Catálogo dos 30 Temas
+              </a>
+              <a href="#como-funciona" className="hover:text-slate-950 transition-colors">
+                Como Editar
+              </a>
+              <a href="#oferta" className="hover:text-slate-950 transition-colors">
+                Garantir o Pack
+              </a>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6">
-            <a href="#temas" className="hover:text-slate-950 transition-colors">
-              Catálogo dos 30 Temas
-            </a>
-            <a href="#como-funciona" className="hover:text-slate-950 transition-colors">
-              Como Editar
-            </a>
-            <a href="#oferta" className="hover:text-slate-950 transition-colors">
-              Garantir o Pack
-            </a>
+          <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => setActivePolicy('privacidade')}
+                className="hover:text-slate-950 underline underline-offset-4 transition-colors"
+              >
+                Política de Privacidade (LGPD)
+              </button>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={() => setActivePolicy('termos')}
+                className="hover:text-slate-950 underline underline-offset-4 transition-colors"
+              >
+                Termos de Uso
+              </button>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={() => setActivePolicy('reembolso')}
+                className="hover:text-slate-950 underline underline-offset-4 transition-colors"
+              >
+                Política de Reembolso (7 dias)
+              </button>
+            </div>
+            <p className="text-slate-400">
+              Pagamento processado em ambiente seguro via Cakto.
+            </p>
           </div>
         </div>
       </footer>
 
-      {/* Interactive Modal */}
+      {/* Interactive Modals */}
       <InvitationModal
         theme={selectedTheme}
         onClose={() => setSelectedTheme(null)}
         onPrev={handleOpenPrevTheme}
         onNext={handleOpenNextTheme}
         checkoutUrl={CHECKOUT_URL}
+      />
+
+      <PolicyModal
+        activePolicy={activePolicy}
+        onClose={() => setActivePolicy(null)}
       />
     </div>
   );

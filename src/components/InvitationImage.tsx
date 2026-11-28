@@ -9,6 +9,39 @@ interface InvitationImageProps {
   maxWidth?: number;
 }
 
+function drawWatermark(
+  ctx: CanvasRenderingContext2D,
+  targetW: number,
+  targetH: number,
+) {
+  ctx.save();
+  const fontSize = Math.max(13, Math.round(targetW * 0.036));
+  ctx.font = `600 ${fontSize}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  const angle = (-28 * Math.PI) / 180;
+  ctx.translate(targetW / 2, targetH / 2);
+  ctx.rotate(angle);
+
+  const stepX = Math.round(targetW * 0.58);
+  const stepY = Math.round(targetH * 0.22);
+  const label = 'MP DESIGNER · AMOSTRA';
+
+  for (let y = -targetH; y <= targetH; y += stepY) {
+    for (let x = -targetW; x <= targetW; x += stepX) {
+      const offsetX = Math.round(y / stepY) % 2 === 0 ? 0 : Math.round(stepX / 2);
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.22)';
+      ctx.strokeText(label, x + offsetX, y);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.44)';
+      ctx.fillText(label, x + offsetX, y);
+    }
+  }
+  ctx.restore();
+}
+
 export function InvitationImage({
   src,
   alt,
@@ -49,79 +82,98 @@ export function InvitationImage({
     if (!isVisible) return;
 
     let cancelled = false;
+    const controller = new AbortController();
     setIsLoaded(false);
     setHasError(false);
 
-    const img = new Image();
-    img.referrerPolicy = 'no-referrer';
+    const renderSource = async () => {
+      try {
+        if (typeof createImageBitmap === 'function') {
+          const response = await fetch(src, {
+            signal: controller.signal,
+            referrerPolicy: 'no-referrer',
+          });
+          if (!response.ok) throw new Error('Falha ao carregar imagem');
 
-    img.onload = () => {
-      if (cancelled) return;
-      const canvas = canvasRef.current;
-      if (!canvas) return;
+          const blob = await response.blob();
+          const bitmap = await createImageBitmap(blob);
 
-      const naturalW = img.naturalWidth || maxWidth;
-      const naturalH = img.naturalHeight || Math.round(maxWidth * (4 / 3));
-      const targetW = Math.min(maxWidth, naturalW);
-      const targetH = Math.round(targetW * (naturalH / naturalW));
+          if (cancelled) {
+            bitmap.close();
+            return;
+          }
 
-      canvas.width = targetW;
-      canvas.height = targetH;
+          const canvas = canvasRef.current;
+          if (!canvas) {
+            bitmap.close();
+            return;
+          }
 
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+          const naturalW = bitmap.width || maxWidth;
+          const naturalH = bitmap.height || Math.round(maxWidth * (4 / 3));
+          const targetW = Math.min(maxWidth, naturalW);
+          const targetH = Math.round(targetW * (naturalH / naturalW));
 
-      ctx.clearRect(0, 0, targetW, targetH);
-      ctx.drawImage(img, 0, 0, targetW, targetH);
+          canvas.width = targetW;
+          canvas.height = targetH;
 
-      // Draw repeating diagonal watermark directly into the preview pixels
-      ctx.save();
-      const fontSize = Math.max(13, Math.round(targetW * 0.036));
-      ctx.font = `600 ${fontSize}px "Plus Jakarta Sans", system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            bitmap.close();
+            return;
+          }
 
-      const angle = (-28 * Math.PI) / 180;
-      ctx.translate(targetW / 2, targetH / 2);
-      ctx.rotate(angle);
+          ctx.clearRect(0, 0, targetW, targetH);
+          ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+          bitmap.close();
 
-      const stepX = Math.round(targetW * 0.58);
-      const stepY = Math.round(targetH * 0.22);
-      const label = 'MP DESIGNER · AMOSTRA';
+          drawWatermark(ctx, targetW, targetH);
+          setIsLoaded(true);
+          return;
+        }
 
-      for (let y = -targetH; y <= targetH; y += stepY) {
-        for (let x = -targetW; x <= targetW; x += stepX) {
-          const offsetX = Math.round(y / stepY) % 2 === 0 ? 0 : Math.round(stepX / 2);
-          ctx.lineWidth = 2.5;
-          ctx.strokeStyle = 'rgba(15, 23, 42, 0.22)';
-          ctx.strokeText(label, x + offsetX, y);
-
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
-          ctx.fillText(label, x + offsetX, y);
+        const img = new Image();
+        img.referrerPolicy = 'no-referrer';
+        img.onload = () => {
+          if (cancelled) return;
+          const canvas = canvasRef.current;
+          if (!canvas) return;
+          const naturalW = img.naturalWidth || maxWidth;
+          const naturalH = img.naturalHeight || Math.round(maxWidth * (4 / 3));
+          const targetW = Math.min(maxWidth, naturalW);
+          const targetH = Math.round(targetW * (naturalH / naturalW));
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          ctx.clearRect(0, 0, targetW, targetH);
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+          drawWatermark(ctx, targetW, targetH);
+          setIsLoaded(true);
+        };
+        img.onerror = () => {
+          if (!cancelled) setHasError(true);
+        };
+        img.src = src;
+      } catch (err) {
+        if (!cancelled && (err as Error)?.name !== 'AbortError') {
+          setHasError(true);
         }
       }
-      ctx.restore();
-
-      setIsLoaded(true);
     };
 
-    img.onerror = () => {
-      if (!cancelled) {
-        setHasError(true);
-      }
-    };
-
-    img.src = src;
+    void renderSource();
 
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, [isVisible, src, maxWidth]);
 
   if (hasError) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-slate-100 text-slate-500 p-6 text-center select-none ${className}`}
+        className={`protected-media flex flex-col items-center justify-center bg-slate-100 text-slate-500 p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
         onContextMenu={(e) => e.preventDefault()}
@@ -136,7 +188,7 @@ export function InvitationImage({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full h-full select-none ${!isLoaded ? 'bg-slate-100 animate-pulse' : ''}`}
+      className={`protected-media relative w-full h-full ${!isLoaded ? 'bg-slate-100 animate-pulse' : ''}`}
       onContextMenu={(e) => e.preventDefault()}
       onDragStart={(e) => e.preventDefault()}
     >
@@ -147,7 +199,14 @@ export function InvitationImage({
         draggable={false}
         onContextMenu={(e) => e.preventDefault()}
         onDragStart={(e) => e.preventDefault()}
-        className={`block select-none pointer-events-none ${className}`}
+        className={`block protected-media pointer-events-none ${className}`}
+      />
+      {/* Shield layer over canvas so DevTools element picker hits a blank div */}
+      <div
+        className="absolute inset-0 z-10 bg-transparent protected-media"
+        aria-hidden="true"
+        onContextMenu={(e) => e.preventDefault()}
+        onDragStart={(e) => e.preventDefault()}
       />
     </div>
   );

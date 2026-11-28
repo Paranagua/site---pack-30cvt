@@ -190,7 +190,7 @@ export function InvitationModal({
               onClick={onClose}
               className="inline-flex items-center justify-center w-full py-3.5 px-5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 whitespace-nowrap"
             >
-              Garantir o Pack com os 30 Convites — R$ 19,99
+              Garantir Pack Completo — R$ 19,99
             </a>
           </div>
         </div>
