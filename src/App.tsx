@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  ExternalLink,
   Check,
   ChefHat,
   ClipboardList,
