@@ -147,7 +147,8 @@ export default function App() {
             <a className="transition hover:text-orange-500" href="#como-funciona">Como funciona</a>
             <a className="transition hover:text-orange-500" href="#perguntas">Dúvidas</a>
           </nav>
-          <div className="hidden md:block">
+          <div className="hidden items-center gap-3 md:flex">
+            <a href={DEMO_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-orange-200 px-5 py-3 text-sm font-bold text-orange-600 transition hover:bg-orange-50">Ver demonstração <ExternalLink size={15} /></a>
             <a href={APP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-500">
               Acessar plataforma <ArrowRight size={16} />
             </a>
@@ -161,6 +162,7 @@ export default function App() {
             <a onClick={closeMenu} href="#funcionalidades">Funcionalidades</a>
             <a onClick={closeMenu} href="#como-funciona">Como funciona</a>
             <a onClick={closeMenu} href="#perguntas">Dúvidas</a>
+            <a onClick={closeMenu} href={DEMO_URL} target="_blank" rel="noreferrer" className="rounded-full border border-orange-200 px-5 py-3 text-center font-bold text-orange-600">Ver demonstração</a>
             <a onClick={closeMenu} href={APP_URL} target="_blank" rel="noreferrer" className="rounded-full bg-orange-500 px-5 py-3 text-center font-bold text-white">Acessar plataforma</a>
           </div>
         </nav>}
@@ -187,8 +189,8 @@ export default function App() {
               <a href={APP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-orange-500/20 transition hover:-translate-y-0.5 hover:bg-orange-400">
                 Conhecer o FornoGestor <ArrowRight size={18} />
               </a>
-              <a href="#funcionalidades" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-4 text-sm font-bold text-white transition hover:border-white/50 hover:bg-white/5">
-                Explorar funcionalidades <ChevronDown size={17} />
+              <a href={DEMO_URL} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-4 text-sm font-bold text-white transition hover:border-orange-300 hover:bg-white/5">
+                Ver demonstração <ExternalLink size={17} />
               </a>
             </div>
             <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-xs font-medium text-slate-400">
@@ -228,6 +230,13 @@ export default function App() {
         </div>
       </section>
 
+      <section className="border-y border-orange-100 bg-orange-50 py-10">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-5 px-5 text-center sm:flex-row sm:text-left lg:px-8">
+          <div><p className="text-lg font-extrabold text-slate-950">Quer ver o FornoGestor funcionando?</p><p className="mt-1 text-sm text-slate-600">Explore a loja de demonstração e conheça a experiência do cliente.</p></div>
+          <a href={DEMO_URL} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-orange-500 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-500/20 transition hover:bg-orange-600">Ver demonstração <ArrowRight size={17}/></a>
+        </div>
+      </section>
+
       <section id="como-funciona" className="scroll-mt-20 bg-slate-50 py-24 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:px-8">
           <div>
@@ -246,6 +255,13 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      <div className="bg-white py-10">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-center gap-3 px-5 text-center sm:flex-row">
+          <p className="text-sm font-semibold text-slate-600">Ainda está conhecendo a plataforma?</p>
+          <a href={DEMO_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-extrabold text-orange-600 hover:text-orange-700">Acessar demonstração gratuita <ExternalLink size={15}/></a>
+        </div>
+      </div>
 
       <section id="investimento" className="bg-slate-950 py-20 text-white">
         <div className="mx-auto max-w-5xl px-5 text-center lg:px-8">
@@ -271,7 +287,10 @@ export default function App() {
               <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-white/15 text-white"><WalletCards size={27} /></span>
               <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Dê o próximo passo na organização da sua pizzaria.</h2>
               <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-orange-50 sm:text-base">Conheça o FornoGestor e veja como o cardápio digital e o painel de pedidos podem ajudar na sua operação.</p>
-              <a href={APP_URL} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-slate-800">Acessar plataforma <ArrowRight size={18} /></a>
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                <a href={APP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-slate-800">Acessar plataforma <ArrowRight size={18} /></a>
+                <a href={DEMO_URL} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/50 px-7 py-4 text-sm font-extrabold text-white transition hover:bg-white/10">Ver demonstração <ExternalLink size={17}/></a>
+              </div>
             </div>
           </div>
         </div>
@@ -299,10 +318,13 @@ export default function App() {
       <footer className="bg-slate-950 py-10 text-white">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 text-center sm:flex-row sm:text-left lg:px-8">
           <div><Logo /><p className="mt-3 text-xs text-slate-400">Gestão e cardápio digital para pizzarias.</p></div>
-          <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold text-slate-400"><a className="hover:text-white" href="#funcionalidades">Funcionalidades</a><a className="hover:text-white" href="#como-funciona">Como funciona</a><a className="hover:text-white" href={APP_URL} target="_blank" rel="noreferrer">Plataforma</a></div>
+          <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold text-slate-400"><a className="hover:text-white" href="#funcionalidades">Funcionalidades</a><a className="hover:text-white" href="#como-funciona">Como funciona</a><a className="hover:text-white" href={DEMO_URL} target="_blank" rel="noreferrer">Ver demonstração</a><a className="hover:text-white" href={APP_URL} target="_blank" rel="noreferrer">Plataforma</a></div>
           <p className="text-xs text-slate-500">© {new Date().getFullYear()} FornoGestor. Todos os direitos reservados.</p>
         </div>
       </footer>
+      <a href={DEMO_URL} target="_blank" rel="noreferrer" aria-label="Abrir demonstração do FornoGestor" className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-3.5 text-sm font-extrabold text-white shadow-2xl shadow-orange-900/30 transition hover:-translate-y-1 hover:bg-orange-600">
+        <ExternalLink size={16}/> Ver demonstração
+      </a>
     </main>
   );
 }
