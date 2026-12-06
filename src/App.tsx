@@ -34,6 +34,11 @@ const features = [
     description: 'Receba os pedidos feitos pelo cardápio diretamente no painel da sua pizzaria.',
   },
   {
+    icon: Clock3,
+    title: 'Acompanhamento do pedido',
+    description: 'Ao finalizar a compra, o cliente recebe um link para consultar o andamento do próprio pedido.',
+  },
+  {
     icon: Store,
     title: 'Sua loja, do seu jeito',
     description: 'Gerencie as informações do estabelecimento e mantenha o cardápio atualizado.',
@@ -59,6 +64,7 @@ const steps = [
   ['01', 'Compartilhe seu cardápio', 'Envie o link da sua loja aos clientes pelas redes sociais e pelo WhatsApp.'],
   ['02', 'O cliente escolhe', 'Ele consulta os produtos, personaliza o pedido e informa os dados para entrega ou retirada.'],
   ['03', 'Você recebe no painel', 'O pedido fica disponível no FornoGestor para sua equipe acompanhar e dar continuidade ao atendimento.'],
+  ['04', 'O cliente acompanha', 'Depois de finalizar o pedido, o cliente recebe um link exclusivo para acompanhar o andamento.'],
 ];
 
 function Logo() {
@@ -111,6 +117,7 @@ function DashboardPreview() {
               ['01', 'Cliente acessa o cardápio', 'Escolhe produtos e adicionais'],
               ['02', 'Pedido chega ao painel', 'Dados organizados para sua equipe'],
               ['03', 'Sua equipe confirma', 'Entre em contato com o cliente'],
+              ['04', 'Cliente acompanha', 'Acesse o link de acompanhamento do pedido'],
             ].map(([number, title, subtitle]) => (
               <div key={number} className="flex items-center gap-3 rounded-xl border border-slate-100 p-2.5">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-orange-100 text-xs font-extrabold text-orange-600">{number}</span>
@@ -197,6 +204,7 @@ export default function App() {
               <span className="flex items-center gap-2"><Check size={15} className="text-orange-400" /> Acesso pelo navegador</span>
               <span className="flex items-center gap-2"><Check size={15} className="text-orange-400" /> Cardápio responsivo</span>
               <span className="flex items-center gap-2"><Check size={15} className="text-orange-400" /> Pedidos centralizados</span>
+              <span className="flex items-center gap-2"><Check size={15} className="text-orange-400" /> Link de acompanhamento para o cliente</span>
             </div>
           </div>
           <DashboardPreview />
@@ -207,7 +215,7 @@ export default function App() {
         <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 px-5 text-center sm:grid-cols-3 lg:px-8">
           <div className="flex items-center justify-center gap-3"><Smartphone className="text-orange-500" size={22} /><span className="text-sm font-bold text-slate-700">Cardápio acessível pelo celular</span></div>
           <div className="flex items-center justify-center gap-3"><ClipboardList className="text-orange-500" size={22} /><span className="text-sm font-bold text-slate-700">Pedidos em um só painel</span></div>
-          <div className="flex items-center justify-center gap-3"><Clock3 className="text-orange-500" size={22} /><span className="text-sm font-bold text-slate-700">Mais clareza na operação</span></div>
+          <div className="flex items-center justify-center gap-3"><Clock3 className="text-orange-500" size={22} /><span className="text-sm font-bold text-slate-700">Cliente acompanha o pedido por link</span></div>
         </div>
       </section>
 
@@ -242,7 +250,7 @@ export default function App() {
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[.2em] text-orange-500">Simples para sua equipe</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Um fluxo claro, do primeiro clique à confirmação do pedido.</h2>
-            <p className="mt-5 text-base leading-7 text-slate-500">O cliente faz o pedido pelo cardápio. Sua equipe recebe as informações no painel e dá sequência ao atendimento.</p>
+            <p className="mt-5 text-base leading-7 text-slate-500">O cliente faz o pedido pelo cardápio, sua equipe recebe as informações no painel e, ao finalizar a compra, o cliente recebe um link para acompanhar o andamento do pedido.</p>
             <a href={APP_URL} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 text-sm font-extrabold text-orange-600 transition hover:gap-3">Acessar o FornoGestor <ArrowRight size={17} /></a>
           </div>
           <div className="space-y-4">
@@ -304,6 +312,7 @@ export default function App() {
               ['Preciso instalar algum programa?', 'Não. O FornoGestor funciona pelo navegador. Sua equipe pode acessar o painel em um dispositivo conectado à internet, e os clientes abrem o cardápio pelo link da loja.'],
               ['O cliente precisa criar uma conta?', 'O fluxo do cardápio permite que o cliente informe os dados necessários para o pedido durante a finalização, sem precisar instalar um aplicativo.'],
               ['Como recebo e confirmo os pedidos?', 'Os pedidos feitos pelo cardápio ficam disponíveis no painel do estabelecimento. A equipe consulta os dados e pode entrar em contato com o cliente para confirmar o atendimento.'],
+              ['O cliente consegue acompanhar o pedido?', 'Sim. Ao finalizar o pedido, o cliente recebe um link exclusivo para acompanhar o andamento do pedido. O link fica disponível por um período limitado.'],
               ['Posso acessar pelo celular?', 'Sim. O cardápio público e o painel foram pensados para uso em telas de diferentes tamanhos, incluindo celulares e computadores.'],
             ].map(([question, answer]) => (
               <details key={question} className="group py-5">
