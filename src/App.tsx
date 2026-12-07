@@ -16,6 +16,7 @@ import {
   ChevronDown,
   ShieldCheck,
   MessageCircle,
+  Printer,
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -57,6 +58,11 @@ const features = [
     icon: MessageCircle,
     title: 'Confirmação com o cliente',
     description: 'Consulte os dados do pedido e entre em contato para confirmar o atendimento.',
+  },
+  {
+    icon: Printer,
+    title: 'Impressão térmica de pedidos',
+    description: 'Imprima os pedidos diretamente pelo painel, em bobinas térmicas de 58 mm ou 80 mm. Ideal para organizar a produção e facilitar o trabalho da equipe.',
   },
 ];
 
@@ -205,6 +211,7 @@ export default function App() {
               <span className="flex items-center gap-2"><Check size={15} className="text-orange-400" /> Cardápio responsivo</span>
               <span className="flex items-center gap-2"><Check size={15} className="text-orange-400" /> Pedidos centralizados</span>
               <span className="flex items-center gap-2"><Check size={15} className="text-orange-400" /> Link de acompanhamento para o cliente</span>
+              <span className="flex items-center gap-2"><Check size={15} className="text-orange-400" /> Impressão térmica 58 mm e 80 mm</span>
             </div>
           </div>
           <DashboardPreview />
@@ -278,8 +285,8 @@ export default function App() {
           <div className="mx-auto mt-9 max-w-md rounded-3xl border border-white/10 bg-white/[.06] p-8 shadow-2xl">
             <p className="text-sm font-bold text-slate-300">Plano FornoGestor</p>
             <p className="mt-4"><span className="text-5xl font-black">R$ 79,90</span><span className="text-slate-300"> / mês</span></p>
-            <p className="mt-3 text-sm text-slate-300">Cardápio digital e painel de gestão de pedidos para sua pizzaria.</p><p className="mt-3 text-xs font-semibold text-orange-200">Assinatura mensal recorrente. Nesta fase inicial, contratação e configuração são acompanhadas.</p>
-            <a href={APP_URL} target="_blank" rel="noreferrer" className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 px-6 py-4 text-sm font-extrabold text-white transition hover:bg-orange-400">Quero conhecer o FornoGestor <ArrowRight size={17}/></a>
+            <p className="mt-3 text-sm text-slate-300">Cardápio digital, painel de pedidos e impressão térmica em 58 mm ou 80 mm para sua operação.</p><p className="mt-3 text-xs font-semibold text-orange-200">Assinatura mensal recorrente. Nesta fase inicial, contratação e configuração são acompanhadas.</p>
+            <a href="https://pay.cakto.com.br/ra7h5t6_1424242" target="_blank" rel="noreferrer" className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 px-6 py-4 text-sm font-extrabold text-white transition hover:bg-orange-400">Quero assinar o FornoGestor <ArrowRight size={17}/></a>
             <a href={DEMO_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-orange-300 hover:text-white">Antes, quero testar a demonstração <ExternalLink size={15}/></a>
           </div>
           <p className="mt-5 text-xs text-slate-400">Demonstração gratuita com dados fictícios. Ações de alteração ficam bloqueadas.</p>
@@ -296,7 +303,7 @@ export default function App() {
               <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Dê o próximo passo na organização da sua pizzaria.</h2>
               <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-orange-50 sm:text-base">Conheça o FornoGestor e veja como o cardápio digital e o painel de pedidos podem ajudar na sua operação.</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <a href={APP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-slate-800">Acessar plataforma <ArrowRight size={18} /></a>
+                <a href="https://pay.cakto.com.br/ra7h5t6_1424242" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-slate-800">Assinar por R$ 79,90/mês <ArrowRight size={18} /></a>
                 <a href={DEMO_URL} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/50 px-7 py-4 text-sm font-extrabold text-white transition hover:bg-white/10">Ver demonstração <ExternalLink size={17}/></a>
               </div>
             </div>
@@ -314,6 +321,7 @@ export default function App() {
               ['Como recebo e confirmo os pedidos?', 'Os pedidos feitos pelo cardápio ficam disponíveis no painel do estabelecimento. A equipe consulta os dados e pode entrar em contato com o cliente para confirmar o atendimento.'],
               ['O cliente consegue acompanhar o pedido?', 'Sim. Ao finalizar o pedido, o cliente recebe um link exclusivo para acompanhar o andamento do pedido. O link fica disponível por um período limitado.'],
               ['Posso acessar pelo celular?', 'Sim. O cardápio público e o painel foram pensados para uso em telas de diferentes tamanhos, incluindo celulares e computadores.'],
+              ['O FornoGestor permite impressão de pedidos?', 'Sim. Pelo painel de pedidos, você pode imprimir ou reimprimir os pedidos em impressoras térmicas de 58 mm ou 80 mm, usando a impressão do navegador.'],
             ].map(([question, answer]) => (
               <details key={question} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-extrabold text-slate-800">{question}<ChevronDown className="shrink-0 text-orange-500 transition group-open:rotate-180" size={18} /></summary>
