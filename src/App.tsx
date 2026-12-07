@@ -277,8 +277,8 @@ export default function App() {
           <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">Tudo isso por um valor que cabe na rotina do seu negócio.</h2>
           <div className="mx-auto mt-9 max-w-md rounded-3xl border border-white/10 bg-white/[.06] p-8 shadow-2xl">
             <p className="text-sm font-bold text-slate-300">Plano FornoGestor</p>
-            <p className="mt-4"><span className="text-5xl font-black">R$ 79,99</span><span className="text-slate-300"> / mês</span></p>
-            <p className="mt-3 text-sm text-slate-300">Cardápio digital e painel de gestão de pedidos para sua pizzaria.</p>
+            <p className="mt-4"><span className="text-5xl font-black">R$ 79,90</span><span className="text-slate-300"> / mês</span></p>
+            <p className="mt-3 text-sm text-slate-300">Cardápio digital e painel de gestão de pedidos para sua pizzaria.</p><p className="mt-3 text-xs font-semibold text-orange-200">Assinatura mensal recorrente. Nesta fase inicial, contratação e configuração são acompanhadas.</p>
             <a href={APP_URL} target="_blank" rel="noreferrer" className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 px-6 py-4 text-sm font-extrabold text-white transition hover:bg-orange-400">Quero conhecer o FornoGestor <ArrowRight size={17}/></a>
             <a href={DEMO_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-orange-300 hover:text-white">Antes, quero testar a demonstração <ExternalLink size={15}/></a>
           </div>
