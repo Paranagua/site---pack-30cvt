@@ -30,7 +30,7 @@ const steps = [
 function Logo() {
   return <a href="#inicio" className="flex items-center gap-2.5" aria-label="FornoGestor - início">
     <span className="grid h-10 w-10 place-items-center rounded-2xl bg-orange-500 text-white shadow-lg shadow-orange-500/20"><ChefHat size={23} strokeWidth={2.3} /></span>
-    <span className="text-xl font-extrabold tracking-tight text-slate-950">Forno<span className="text-orange-500">Gestor</span></span>
+    <span className="text-xl font-extrabold tracking-tight text-white">Forno<span className="text-orange-400">Gestor</span></span>
   </a>;
 }
 
