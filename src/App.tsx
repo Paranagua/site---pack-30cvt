@@ -3,7 +3,7 @@ import {
   MessageCircle, Printer, QrCode, ShieldCheck, Smartphone, Sparkles,
   Store, Truck, Utensils, ClipboardList, WalletCards, Zap, Menu, X,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 const APP_URL = 'https://fornogestor-phi.vercel.app';
 const DEMO_URL = 'https://fornogestor-phi.vercel.app/demonstracao';
@@ -34,7 +34,7 @@ function Logo() {
   </a>;
 }
 
-function TrialButton({ className = '', children = 'Quero testar grátis por 7 dias' }: { className?: string; children?: React.ReactNode }) {
+function TrialButton({ className = '', children = 'Quero testar grátis por 7 dias' }: { className?: string; children?: ReactNode }) {
   return <a href={APP_URL} className={className}>{children}</a>;
 }
 
