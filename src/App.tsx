@@ -21,8 +21,8 @@ import {
 import { useState, type ReactNode } from 'react';
 import { LegalModal, type LegalDocKey } from './components/LegalModal';
 
-const APP_URL = 'https://fornogestor-phi.vercel.app';
-const DEMO_URL = 'https://fornogestor-phi.vercel.app/demonstracao';
+const APP_URL = 'https://app.fornogestor.online';
+const DEMO_URL = 'https://app.fornogestor.online/demonstracao';
 const WHATSAPP_URL =
   'https://wa.me/5571997305744?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20FornoGestor%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20teste%20gr%C3%A1tis%20de%207%20dias.';
 
