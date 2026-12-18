@@ -9,6 +9,7 @@ import {
   FileImage,
   Flame,
   Menu,
+  MessageCircle,
   Printer,
   QrCode,
   Sparkles,
@@ -22,6 +23,8 @@ import { LegalModal, type LegalDocKey } from './components/LegalModal';
 
 const APP_URL = 'https://fornogestor-phi.vercel.app';
 const DEMO_URL = 'https://fornogestor-phi.vercel.app/demonstracao';
+const WHATSAPP_URL =
+  'https://wa.me/5571997305744?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20FornoGestor%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20teste%20gr%C3%A1tis%20de%207%20dias.';
 
 const painPoints = [
   {
@@ -157,9 +160,14 @@ const faqs = [
       'Não. Os 7 dias são gratuitos e não exigem cartão. Ao final, não existe cobrança automática: você decide se quer contratar a assinatura.',
   },
   {
+    question: 'O FornoGestor cobra comissão por pedido?',
+    answer:
+      'Não. Após o teste gratuito, o valor é uma mensalidade fixa de R$ 79,90 por mês, sem porcentagem sobre as suas vendas. Caso você ative Pix ou cartão online, aplicam-se apenas as taxas normais do próprio Mercado Pago.',
+  },
+  {
     question: 'O que acontece depois dos 7 dias?',
     answer:
-      'Se decidir continuar, a assinatura custa R$ 79,90 por mês. Se não assinar, o acesso ao painel e o cardápio público são pausados; seus dados e histórico permanecem salvos.',
+      'Se decidir continuar, a assinatura custa R$ 79,90 por mês, sem comissão por pedido. Se não assinar, o acesso ao painel e o cardápio público são pausados; seus dados e histórico permanecem salvos.',
   },
   {
     question: 'Preciso instalar aplicativo?',
@@ -169,7 +177,7 @@ const faqs = [
   {
     question: 'Como funcionam os pagamentos online?',
     answer:
-      'Você conecta a conta Mercado Pago da própria pizzaria e pode ativar Pix e cartão online separadamente. Os pagamentos são processados pelo Mercado Pago. A conexão da conta é necessária para habilitar o recurso.',
+      'Você conecta a conta Mercado Pago da própria pizzaria e pode ativar Pix e cartão online separadamente. Os pagamentos são processados pelo Mercado Pago, sujeitos às taxas da sua conta na plataforma.',
   },
   {
     question: 'O WhatsApp é enviado automaticamente?',
@@ -198,10 +206,10 @@ function Logo({ variant }: { variant: 'light' | 'dark' }) {
   return (
     <a
       href="#inicio"
-      className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 rounded-lg"
+      className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
       aria-label="FornoGestor - início"
     >
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-[#D94E0F] text-white">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-brand text-white">
         <Flame size={21} strokeWidth={2} />
       </span>
       <span
@@ -210,7 +218,7 @@ function Logo({ variant }: { variant: 'light' | 'dark' }) {
         }`}
       >
         Forno
-        <span className={isLight ? 'text-[#D94E0F]' : 'text-orange-400'}>Gestor</span>
+        <span className={isLight ? 'text-brand' : 'text-brand-soft'}>Gestor</span>
       </span>
     </a>
   );
@@ -231,7 +239,7 @@ function TrialButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}
-      className={`inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 ${className}`}
     >
       {children}
     </a>
@@ -240,21 +248,42 @@ function TrialButton({
 
 function DashboardPreview() {
   const rows = [
-    { id: '#1048', name: 'Mariana Costa', detail: 'Meia Calabresa / Marguerita', status: 'Recebido', value: 'R$ 86,90', tone: 'text-sky-700' },
-    { id: '#1047', name: 'Rafael Lima', detail: 'Grande Frango c/ Catupiry', status: 'Preparando', value: 'R$ 64,00', tone: 'text-amber-700' },
-    { id: '#1046', name: 'Camila Souza', detail: '2x Grande · Borda cheddar', status: 'Pronto', value: 'R$ 112,50', tone: 'text-emerald-700' },
+    {
+      id: '#1048',
+      name: 'Mariana Costa',
+      detail: 'Meia Calabresa / Marguerita',
+      status: 'Recebido',
+      value: 'R$ 86,90',
+      tone: 'text-sky-700',
+    },
+    {
+      id: '#1047',
+      name: 'Rafael Lima',
+      detail: 'Grande Frango c/ Catupiry',
+      status: 'Preparando',
+      value: 'R$ 64,00',
+      tone: 'text-amber-700',
+    },
+    {
+      id: '#1046',
+      name: 'Camila Souza',
+      detail: '2x Grande · Borda cheddar',
+      status: 'Pronto',
+      value: 'R$ 112,50',
+      tone: 'text-emerald-700',
+    },
   ];
 
   return (
     <div className="relative mx-auto w-full max-w-[580px]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-orange-500/15 blur-3xl"
+        className="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-brand/20 blur-3xl"
       />
       <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900 p-4 shadow-2xl shadow-slate-950/60 sm:p-5">
         <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#D94E0F] text-white">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-white">
               <Flame size={17} strokeWidth={2} />
             </span>
             <div className="min-w-0">
@@ -286,13 +315,16 @@ function DashboardPreview() {
               <p className="text-xs font-extrabold text-slate-900">Pedidos recentes</p>
               <p className="text-[11px] text-slate-500">Exemplo ilustrativo do painel</p>
             </div>
-            <ClipboardList size={17} className="shrink-0 text-orange-600" aria-hidden="true" />
+            <ClipboardList size={17} className="shrink-0 text-brand" aria-hidden="true" />
           </div>
           <div className="divide-y divide-slate-100">
             {rows.map((row) => (
-              <div key={row.id} className="flex items-center justify-between gap-3 py-2.5 first:pt-1 last:pb-0">
+              <div
+                key={row.id}
+                className="flex items-center justify-between gap-3 py-2.5 first:pt-1 last:pb-0"
+              >
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-slate-900 tabular-nums">
+                  <p className="truncate text-xs font-bold tabular-nums text-slate-900">
                     {row.id} · {row.name}
                   </p>
                   <p className="mt-0.5 truncate text-[11px] text-slate-500">{row.detail}</p>
@@ -312,7 +344,7 @@ function DashboardPreview() {
             href={DEMO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-orange-400 hover:text-orange-300 hover:underline underline-offset-4 whitespace-nowrap"
+            className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-brand-soft underline-offset-4 hover:text-white hover:underline"
           >
             Abrir demonstração real
             <ExternalLink size={12} />
@@ -329,13 +361,13 @@ export default function App() {
 
   const closeMenu = () => setMenuOpen(false);
   const primaryCta =
-    'rounded-xl bg-orange-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-950/20 transition-colors hover:bg-orange-500';
+    'rounded-xl bg-brand px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-slate-950/25 transition-colors hover:bg-brand-hover';
 
   return (
     <div id="inicio" className="min-h-screen overflow-x-clip bg-white text-slate-900">
-      {/* Top Announcement Strip (scrolls naturally so sticky height stays lean on mobile) */}
-      <div className="bg-orange-600 px-4 py-2 text-center text-xs font-semibold text-white">
-        7 dias grátis · Sem cartão de crédito · Sem cobrança automática ao final do teste
+      {/* Top Announcement Strip */}
+      <div className="bg-brand px-4 py-2 text-center text-xs font-semibold text-white">
+        7 dias grátis · Sem cartão de crédito · Mensalidade fixa sem comissão por pedido
       </div>
 
       {/* Sticky 3-Zone Top Bar */}
@@ -348,39 +380,39 @@ export default function App() {
             className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex"
           >
             <a
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-slate-950 hover:underline underline-offset-4"
+              className="shrink-0 whitespace-nowrap underline-offset-4 transition-colors hover:text-slate-950 hover:underline"
               href="#problema"
             >
               O problema
             </a>
             <a
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-slate-950 hover:underline underline-offset-4"
+              className="shrink-0 whitespace-nowrap underline-offset-4 transition-colors hover:text-slate-950 hover:underline"
               href="#comparativo"
             >
               Comparativo
             </a>
             <a
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-slate-950 hover:underline underline-offset-4"
+              className="shrink-0 whitespace-nowrap underline-offset-4 transition-colors hover:text-slate-950 hover:underline"
               href="#recursos"
             >
               Recursos
             </a>
             <a
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-slate-950 hover:underline underline-offset-4"
+              className="shrink-0 whitespace-nowrap underline-offset-4 transition-colors hover:text-slate-950 hover:underline"
               href="#oferta"
             >
               Preço
             </a>
             <a
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-slate-950 hover:underline underline-offset-4"
+              className="shrink-0 whitespace-nowrap underline-offset-4 transition-colors hover:text-slate-950 hover:underline"
               href="#duvidas"
             >
               Dúvidas
             </a>
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <TrialButton className="hidden rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-orange-500 md:inline-flex">
+          <div className="flex shrink-0 items-center gap-2">
+            <TrialButton className="hidden rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-hover md:inline-flex">
               Testar 7 dias grátis
               <ArrowRight size={15} />
             </TrialButton>
@@ -388,7 +420,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-50 md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand md:hidden"
               aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
               aria-expanded={menuOpen}
             >
@@ -403,25 +435,25 @@ export default function App() {
             className="border-t border-slate-200 bg-white px-4 py-5 md:hidden"
           >
             <div className="flex flex-col gap-3.5 text-sm font-semibold text-slate-700">
-              <a onClick={closeMenu} className="py-1 hover:text-orange-600" href="#problema">
+              <a onClick={closeMenu} className="py-1 hover:text-brand" href="#problema">
                 O problema
               </a>
-              <a onClick={closeMenu} className="py-1 hover:text-orange-600" href="#comparativo">
+              <a onClick={closeMenu} className="py-1 hover:text-brand" href="#comparativo">
                 Comparativo
               </a>
-              <a onClick={closeMenu} className="py-1 hover:text-orange-600" href="#recursos">
+              <a onClick={closeMenu} className="py-1 hover:text-brand" href="#recursos">
                 Recursos
               </a>
-              <a onClick={closeMenu} className="py-1 hover:text-orange-600" href="#oferta">
+              <a onClick={closeMenu} className="py-1 hover:text-brand" href="#oferta">
                 Preço
               </a>
-              <a onClick={closeMenu} className="py-1 hover:text-orange-600" href="#duvidas">
+              <a onClick={closeMenu} className="py-1 hover:text-brand" href="#duvidas">
                 Dúvidas
               </a>
               <div className="mt-2 flex flex-col gap-2.5 border-t border-slate-100 pt-4">
                 <TrialButton
                   onClick={closeMenu}
-                  className="w-full rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white hover:bg-orange-500"
+                  className="w-full rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-hover"
                 >
                   Começar 7 dias grátis
                   <ArrowRight size={16} />
@@ -445,21 +477,24 @@ export default function App() {
       <main>
         {/* 1. Hero */}
         <section className="relative isolate bg-slate-950">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-            <div className="absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-orange-500/15 blur-[100px]" />
-            <div className="absolute -bottom-56 left-0 h-[28rem] w-[28rem] rounded-full bg-orange-600/10 blur-[100px]" />
-            <div className="absolute inset-0 opacity-[0.07] bg-[linear-gradient(rgba(255,255,255,0.18)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.18)_1px,transparent_1px)] bg-[size:48px_48px]" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+          >
+            <div className="absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-brand/20 blur-[100px]" />
+            <div className="absolute -bottom-56 left-0 h-[28rem] w-[28rem] rounded-full bg-brand/10 blur-[100px]" />
+            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.18)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.18)_1px,transparent_1px)] bg-[size:48px_48px] opacity-[0.07]" />
           </div>
 
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-24">
             <div className="lg:col-span-6">
-              <p className="text-xs font-semibold text-orange-400 sm:text-sm">
+              <p className="text-xs font-semibold text-brand-soft sm:text-sm">
                 Para donos de pizzarias · Acesso direto pelo navegador
               </p>
 
               <h1 className="mt-3 font-display text-[clamp(2.2rem,4vw,3.5rem)] font-extrabold leading-[1.08] tracking-tight text-white text-balance">
                 Sua pizzaria não precisa de mais trabalho. Precisa de um{' '}
-                <span className="text-orange-400">processo que funciona.</span>
+                <span className="text-brand-soft">processo que funciona.</span>
               </h1>
 
               <p className="mt-5 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
@@ -477,16 +512,17 @@ export default function App() {
                   href={DEMO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-orange-300/60 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-brand-soft/60 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-soft"
                 >
                   Ver sistema funcionando
                   <ExternalLink size={15} />
                 </a>
               </div>
 
-              <p className="mt-6 text-xs font-medium text-slate-400 sm:text-sm">
-                7 dias sem pagar <span aria-hidden="true">·</span> Sem cadastrar cartão{' '}
-                <span aria-hidden="true">·</span> Depois, só R$ 79,90/mês se quiser continuar
+              <p className="mt-6 text-xs font-medium text-slate-400 tabular-nums sm:text-sm">
+                7 dias sem pagar <span aria-hidden="true">·</span> Sem cartão{' '}
+                <span aria-hidden="true">·</span> Depois, R$ 79,90/mês fixo, sem comissão por
+                pedido
               </p>
             </div>
 
@@ -500,7 +536,7 @@ export default function App() {
         <section id="problema" className="scroll-mt-20 bg-white py-20 sm:py-24">
           <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
             <div className="lg:col-span-5">
-              <p className="text-sm font-semibold text-orange-600">Você conhece essa rotina?</p>
+              <p className="text-sm font-semibold text-brand">Você conhece essa rotina?</p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-950 text-balance sm:text-4xl">
                 Quando a pizzaria enche, a desorganização aparece.
               </h2>
@@ -521,9 +557,7 @@ export default function App() {
                   key={item.title}
                   className="rounded-2xl border border-slate-200 bg-slate-50/80 p-6"
                 >
-                  <p className="text-sm font-extrabold tabular-nums text-orange-600">
-                    {item.number}
-                  </p>
+                  <p className="text-sm font-extrabold tabular-nums text-brand">{item.number}</p>
                   <h3 className="mt-2.5 text-base font-extrabold text-slate-950">{item.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
                 </div>
@@ -532,11 +566,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. Manual Routine vs FornoGestor Comparison (replaces duplicate 4-step list) */}
+        {/* 3. Manual Routine vs FornoGestor Comparison */}
         <section id="comparativo" className="scroll-mt-20 bg-slate-950 py-20 text-white sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-semibold text-orange-400">Antes e depois</p>
+              <p className="text-sm font-semibold text-brand-soft">Antes e depois</p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
                 O que muda na prática saindo do improviso no WhatsApp
               </h2>
@@ -550,7 +584,7 @@ export default function App() {
               <div className="hidden grid-cols-12 border-b border-white/10 px-6 py-4 text-xs font-bold text-slate-400 md:grid">
                 <div className="col-span-3">Etapa da rotina</div>
                 <div className="col-span-4">WhatsApp e anotação manual</div>
-                <div className="col-span-5 text-orange-400">Com o FornoGestor</div>
+                <div className="col-span-5 text-brand-soft">Com o FornoGestor</div>
               </div>
 
               <div className="divide-y divide-white/10">
@@ -590,7 +624,7 @@ export default function App() {
         <section id="recursos" className="scroll-mt-20 bg-white py-20 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-semibold text-orange-600">Mais do que um cardápio</p>
+              <p className="text-sm font-semibold text-brand">Mais do que um cardápio</p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-950 text-balance sm:text-4xl">
                 As ferramentas que fazem diferença na rotina
               </h2>
@@ -604,9 +638,9 @@ export default function App() {
               {benefits.map(({ icon: Icon, title, text }) => (
                 <article
                   key={title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-orange-300"
+                  className="rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-brand-border"
                 >
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-orange-50 text-orange-600">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-tint text-brand">
                     <Icon size={21} strokeWidth={2} />
                   </span>
                   <h3 className="mt-5 text-base font-extrabold text-slate-950">{title}</h3>
@@ -618,10 +652,10 @@ export default function App() {
         </section>
 
         {/* 5. AI Menu Import Spotlight */}
-        <section className="border-y border-orange-200/70 bg-orange-50/70 py-16 sm:py-20">
+        <section className="border-y border-brand-border bg-brand-tint py-16 sm:py-20">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
             <div className="lg:col-span-6">
-              <p className="text-sm font-semibold text-orange-700">Comece muito mais rápido</p>
+              <p className="text-sm font-semibold text-brand-dark">Comece muito mais rápido</p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-950 text-balance">
                 Seu cardápio pode começar com uma foto ou PDF.
               </h2>
@@ -637,9 +671,9 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-orange-200 bg-white p-6 shadow-sm sm:p-7">
+              <div className="rounded-2xl border border-brand-border bg-white p-6 shadow-sm sm:p-7">
                 <div className="flex items-center gap-3.5">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-orange-100 text-orange-700">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand">
                     <FileImage size={22} />
                   </span>
                   <div>
@@ -680,11 +714,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* 6. How It Works (single, clear 4-step sequence) */}
+        {/* 6. How It Works */}
         <section id="como-funciona" className="scroll-mt-20 bg-white py-20 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-orange-600">Comece sem complicação</p>
+              <p className="text-sm font-semibold text-brand">Comece sem complicação</p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-950 text-balance sm:text-4xl">
                 Em quatro etapas, sua operação ganha um fluxo mais claro.
               </h2>
@@ -693,9 +727,7 @@ export default function App() {
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((step) => (
                 <div key={step.number} className="border-t border-slate-200 pt-5">
-                  <p className="text-lg font-extrabold tabular-nums text-orange-600">
-                    {step.number}
-                  </p>
+                  <p className="text-lg font-extrabold tabular-nums text-brand">{step.number}</p>
                   <h3 className="mt-2.5 text-base font-extrabold text-slate-950">{step.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{step.text}</p>
                 </div>
@@ -704,75 +736,57 @@ export default function App() {
           </div>
         </section>
 
-        {/* Demo Strip */}
-        <section className="border-t border-slate-200 bg-slate-50 py-14">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
-            <div>
-              <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-950">
-                Não fique só na promessa. Veja o sistema funcionando.
-              </h2>
-              <p className="mt-1.5 text-sm text-slate-600">
-                Explore a demonstração com dados fictícios e conheça a experiência na prática.
-              </p>
-            </div>
-            <a
-              href={DEMO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-900 transition-colors hover:border-orange-500 hover:text-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
-            >
-              Abrir demonstração
-              <ExternalLink size={15} />
-            </a>
-          </div>
-        </section>
-
         {/* 7. Pricing & 7-Day Free Trial */}
         <section id="oferta" className="scroll-mt-20 bg-slate-950 py-20 text-white sm:py-24">
           <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-            <p className="text-sm font-semibold text-orange-400">Experimente na sua pizzaria</p>
+            <p className="text-sm font-semibold text-brand-soft">
+              Sem comissão por pedido · Preço fixo
+            </p>
             <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
               Use por 7 dias. Sem cartão. Sem compromisso de continuar.
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-300">
               Cadastre sua pizzaria, configure o cardápio e experimente o fluxo de pedidos com sua
-              equipe. Se fizer sentido para sua operação, você decide se quer continuar.
+              equipe. Se fizer sentido para sua operação, você paga apenas a mensalidade fixa —
+              sem porcentagem sobre as vendas.
             </p>
 
             <div className="mx-auto mt-10 max-w-lg rounded-3xl border border-white/10 bg-white/[0.05] p-7 text-left shadow-2xl sm:p-9">
               <div className="text-center">
                 <p className="text-xs font-bold tracking-wide text-emerald-300">
-                  7 dias de acesso grátis
+                  7 dias grátis · Sem comissão por pedido
                 </p>
                 <p className="mt-3 font-display text-5xl font-extrabold tabular-nums text-white">
                   R$ 0
                 </p>
-                <p className="mt-2 text-sm text-slate-300">durante os primeiros 7 dias</p>
+                <p className="mt-2 text-sm text-slate-300 tabular-nums">
+                  durante 7 dias · depois <strong className="font-bold text-white">R$ 79,90/mês</strong> fixo
+                </p>
               </div>
 
               <ul className="my-7 space-y-3 border-y border-white/10 py-6 text-sm text-slate-200">
                 {[
+                  'Sem comissão por pedido: fique com o valor das suas vendas',
                   'Cardápio digital e painel de pedidos por etapas',
                   'Impressão térmica (58 mm e 80 mm) e link de acompanhamento',
                   'Pix e cartão online via Mercado Pago (após conectar sua conta)',
                   'Importação de cardápio com IA: até 2 vezes no teste',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <Check size={16} className="mt-0.5 shrink-0 text-orange-400" />
+                    <Check size={16} className="mt-0.5 shrink-0 text-brand-soft" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
 
-              <TrialButton className="w-full rounded-xl bg-orange-600 px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-orange-500">
+              <TrialButton className="w-full rounded-xl bg-brand px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-brand-hover">
                 Começar meus 7 dias grátis
                 <ArrowRight size={17} />
               </TrialButton>
 
               <p className="mt-4 text-center text-xs leading-6 text-slate-400 tabular-nums">
-                Não pedimos cartão. Ao final do teste, nada é cobrado automaticamente. Para
-                continuar com a loja ativa, você escolhe assinar por{' '}
-                <strong className="font-semibold text-white">R$ 79,90/mês</strong>.
+                Não pedimos cartão e não há cobrança automática ao final do teste. Caso ative
+                pagamentos online, aplicam-se apenas as taxas normais do próprio Mercado Pago.
               </p>
             </div>
 
@@ -787,7 +801,7 @@ export default function App() {
         <section id="duvidas" className="scroll-mt-20 bg-white py-20 sm:py-24">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <div className="text-center">
-              <p className="text-sm font-semibold text-orange-600">Respostas diretas</p>
+              <p className="text-sm font-semibold text-brand">Respostas diretas</p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-950">
                 Perguntas frequentes
               </h2>
@@ -800,7 +814,7 @@ export default function App() {
                     <span>{item.question}</span>
                     <ChevronDown
                       size={18}
-                      className="shrink-0 text-orange-600 transition-transform duration-200 group-open:rotate-180"
+                      className="shrink-0 text-brand transition-transform duration-200 group-open:rotate-180"
                     />
                   </summary>
                   <p className="max-w-2xl pt-3.5 text-sm leading-7 text-slate-600">
@@ -809,18 +823,39 @@ export default function App() {
                 </details>
               ))}
             </div>
+
+            <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-6 py-5 text-center sm:flex-row sm:text-left">
+              <div>
+                <p className="text-sm font-bold text-slate-950">
+                  Ficou alguma dúvida antes de começar os 7 dias grátis?
+                </p>
+                <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
+                  Converse com a nossa equipe pelo WhatsApp para tirar dúvidas sobre impressora,
+                  Mercado Pago ou cardápio.
+                </p>
+              </div>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-emerald-600 bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+              >
+                <MessageCircle size={17} />
+                Chamar no WhatsApp
+              </a>
+            </div>
           </div>
         </section>
 
         {/* 9. Final CTA */}
-        <section className="bg-orange-600 px-4 py-16 text-center text-white sm:px-6 sm:py-20">
+        <section className="bg-brand px-4 py-16 text-center text-white sm:px-6 sm:py-20">
           <div className="mx-auto max-w-3xl">
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
               Sua próxima noite de movimento pode ser muito mais organizada.
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-orange-50 sm:text-base">
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/90 sm:text-base">
               Experimente o FornoGestor na sua pizzaria por 7 dias, sem cadastrar cartão e sem
-              cobrança automática.
+              comissão por pedido.
             </p>
             <div className="mt-8">
               <TrialButton className="rounded-xl bg-slate-950 px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-slate-800">
@@ -864,6 +899,15 @@ export default function App() {
               >
                 Demonstração
               </a>
+              <a
+                className="inline-flex items-center gap-1.5 text-emerald-400 transition-colors hover:text-emerald-300"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle size={14} />
+                Suporte no WhatsApp
+              </a>
             </div>
           </div>
 
@@ -872,7 +916,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setActiveLegalDoc('privacidade')}
-                className="transition-colors hover:text-white hover:underline underline-offset-4"
+                className="underline-offset-4 transition-colors hover:text-white hover:underline"
               >
                 Política de Privacidade
               </button>
@@ -880,7 +924,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setActiveLegalDoc('termos')}
-                className="transition-colors hover:text-white hover:underline underline-offset-4"
+                className="underline-offset-4 transition-colors hover:text-white hover:underline"
               >
                 Termos de Uso
               </button>
@@ -892,10 +936,10 @@ export default function App() {
         </div>
       </footer>
 
-      {/* High-contrast Floating Action Button (stays legible over orange sections too) */}
+      {/* High-contrast Floating Action Button */}
       <TrialButton className="fixed bottom-4 right-4 z-40 rounded-xl border border-white/15 bg-slate-950 px-4 py-2.5 text-xs font-bold text-white shadow-xl shadow-slate-950/30 transition-colors hover:bg-slate-800 sm:bottom-5 sm:right-5 sm:px-5 sm:py-3 sm:text-sm">
         Testar 7 dias grátis
-        <ArrowRight size={15} className="text-orange-400" />
+        <ArrowRight size={15} className="text-brand-soft" />
       </TrialButton>
 
       <LegalModal activeDoc={activeLegalDoc} onClose={() => setActiveLegalDoc(null)} />

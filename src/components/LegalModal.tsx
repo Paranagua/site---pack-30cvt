@@ -43,8 +43,8 @@ const LEGAL_CONTENT: Record<
         body: 'Cada estabelecimento tem direito a 1 (um) período gratuito de 7 dias para avaliar o sistema, mediante confirmação de e-mail e cadastro dos dados básicos (incluindo CPF/CNPJ e WhatsApp). Não é exigido cartão de crédito e não há cobrança automática ao término do prazo.',
       },
       {
-        heading: '2. Plano mensal opcional',
-        body: 'Ao fim dos 7 dias, caso o responsável deseje manter o cardápio público e o painel ativos, poderá contratar a assinatura mensal por R$ 79,90/mês. Caso opte por não assinar, o acesso é pausado e os dados cadastrados permanecem salvos.',
+        heading: '2. Plano mensal opcional e sem comissão',
+        body: 'Ao fim dos 7 dias, caso o responsável deseje manter o cardápio público e o painel ativos, poderá contratar a assinatura mensal fixa de R$ 79,90/mês, sem cobrança de comissão por pedido pelo FornoGestor. Quando ativado o pagamento online, aplicam-se exclusivamente as taxas normais do próprio Mercado Pago. Caso opte por não assinar, o acesso é pausado e os dados cadastrados permanecem salvos.',
       },
       {
         heading: '3. Recursos externos e compatibilidade',
@@ -88,7 +88,7 @@ export function LegalModal({ activeDoc, onClose }: LegalModalProps) {
           type="button"
           onClick={onClose}
           aria-label="Fechar janela"
-          className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
+          className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           <X size={20} />
         </button>
@@ -114,7 +114,7 @@ export function LegalModal({ activeDoc, onClose }: LegalModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-slate-950 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
+            className="rounded-lg bg-slate-950 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             Fechar
           </button>

@@ -3,6 +3,12 @@
 @theme {
   --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #d94e0f;
+  --color-brand-hover: #bf430c;
+  --color-brand-soft: #ff8552;
+  --color-brand-tint: #fff5f0;
+  --color-brand-border: #f4cdba;
+  --color-brand-dark: #9a3409;
 }
 
 @layer base {
@@ -27,8 +33,8 @@
   }
 
   ::selection {
-    color: #7c2d12;
-    background: #fed7aa;
+    color: #9a3409;
+    background: #fcdfd1;
   }
 }
 
